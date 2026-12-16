@@ -20,7 +20,14 @@ LINE = (
 
 
 def output_path() -> str:
-    """Where entry.txt belongs, honouring the harness override."""
+    """Where entry.txt belongs, honouring the harness overrides.
+
+    ENTRY_OUT, when set, names the exact output file; otherwise the
+    file lands in MAKEFUN_OUTPUT_DIR (default /output) as entry.txt.
+    """
+    override = os.environ.get("ENTRY_OUT")
+    if override:
+        return override
     directory = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     return os.path.join(directory, "entry.txt")
 
